@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Desktop Lab</title>
+    <script type="module" src="/src/main.ts" defer></script>
+  </head>
+
+  <body>
+    <div id="app" class="dashboard-container">
+      <header class="dashboard-header">
+        <div class="header-title-group">
+          <span class="status-indicator"></span>
+          <h1>Desktop Lab</h1>
+        </div>
+        <div class="header-meta">
+          <span class="badge" id="app-version">v0.1.0</span>
+          <span class="badge os-badge" id="os-name">Detecting OS...</span>
+        </div>
+      </header>
+
+      <main class="dashboard-grid">
+        <section class="card">
+          <h2>Rust Backend IPC</h2>
+          <p class="card-desc">Send a message across the Tauri IPC bridge to be processed by the Rust backend.</p>
+          
+          <form id="greet-form" class="ipc-form">
+            <div class="input-group">
+              <input id="greet-input" type="text" placeholder="Enter your name..." autocomplete="off" />
+              <button type="submit" id="send-btn">Send to Rust</button>
+            </div>
+          </form>
+
+          <div class="response-box">
+            <span class="response-label">Backend Response:</span>
+            <div id="greet-msg" class="response-content placeholder">Awaiting interaction...</div>
+          </div>
+        </section>
+
+        <section class="card system-card">
+          <h2>System Telemetry</h2>
+          <ul class="telemetry-list">
+            <li>
+              <span class="tele-key">Framework</span>
+              <span class="tele-val">Tauri v2 + Vite</span>
+            </li>
+            <li>
+              <span class="tele-key">Language</span>
+              <span class="tele-val">TypeScript & Rust</span>
+            </li>
+            <li>
+              <span class="tele-key">Architecture</span>
+              <span class="tele-val" id="arch-val">Native WebView</span>
+            </li>
+          </ul>
+        </section>
+      </main>
+
+      <footer class="dashboard-footer">
+        <p>Desktop Lab &bull; Secure, lightweight desktop cross-platform runner</p>
+      </footer>
+    </div>
+  </body>
+</html>
+
